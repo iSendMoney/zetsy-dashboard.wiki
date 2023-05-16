@@ -23,7 +23,7 @@ The following image contains the lists of stores to choose from Navbar.
 ![image](https://github.com/Zetsy-Store/zetsy-dashboard/assets/102910615/61090157-71c8-4b69-8eb3-3b7bee74e4d7)
 
 Here's the pseudocode for store selection in Navbar.
-### 1. Store the stores data in store context api [/contexts/Shop.jsx]
+**1. Store the stores data in store context api [/contexts/Shop.jsx]**
 ```
 //@dev snippet from [/contexts/ShopReducer.js]
 export const initialShopState = {
@@ -37,7 +37,7 @@ export const initialShopState = {
   activeShop: {},
 };
 ```
-### 2. Step 1 occurs in `App.jsx` while checking if the user already has store or not.
+**2. Step 1 occurs in `App.jsx` while checking if the user already has store or not.**
 ```
 if (isAuthenticated && accessToken) {
   // get shop if user is authenticated
@@ -85,18 +85,18 @@ export async function getStore(token) {
   }
 }
 ```
-### 3. Then, the `getStore()` funtion returns all the store assigned to authenticated user, and if the user has 0 length of stores, it redirects user to create one. The `userId` is passed on the req.params and backend is set as per that.
+**3. Then, the `getStore()` funtion returns all the store assigned to authenticated user, and if the user has 0 length of stores, it redirects user to create one. The `userId` is passed on the req.params and backend is set as per that.**
 ```
 axios.get(`${import.meta.env.VITE_PRODUCT_MANAGEMENT_URI}/api/v1/store/user/${user._id}`)
 ```
-### 4. Now, the returned stores are stored in context in `App.jsx` while checking if user has stores or not.
+**4. Now, the returned stores are stored in context in `App.jsx` while checking if user has stores or not.**
 ```
 dispatch({ type: "shop", payload: res });
 dispatch({type: "active-shop", payload: res[0]})
 ```
 where the active-shop is automatically index to first store on the array. **Note:** For the user accessibility, the active shop must be the frequently used store as per user.
 
-### 5. Finally, Navbar.jsx [/components/Navbar.jsx] calls shop and active shop from the context.
+**5. Finally, Navbar.jsx [/components/Navbar.jsx] calls shop and active shop from the context.**
 ```
 const [{ shop }, dispatchShopData] = useShopContext();
 const [activeShop, setActiveShop] = React.useState({});
